@@ -24,6 +24,11 @@
         <nav class="navbar" aria-label="Primary navigation">
             <span class="nav-spacer" aria-hidden="true"></span>
 
+            <div class="mobile-section-indicator" aria-live="polite">
+                <span class="mobile-section-dot" aria-hidden="true"></span>
+                <span class="mobile-section-title" id="mobileSectionTitle">Overview</span>
+            </div>
+
             <ul class="nav-links" id="navLinks">
                 <li><a href="#hero" data-nav="hero" class="active">Overview</a></li>
                 <li><a href="#experience" data-nav="experience">Experience</a></li>
@@ -50,7 +55,6 @@
                             <line x1="22" y1="9" x2="16" y2="15"></line>
                             <line x1="16" y1="9" x2="22" y2="15"></line>
                         </svg>
-                        <span class="sound-label" id="soundLabel">Droplet</span>
                         <svg class="sound-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <polyline points="6 9 12 15 18 9"></polyline>
@@ -147,7 +151,7 @@
 
     <main>
         <!-- Hero & Profile Summary + Tech Stack Slideshow Window -->
-        <section id="hero" class="hero" data-spy>
+        <section id="hero" class="hero" data-spy data-title="Overview">
             <div class="container">
                 <div class="hero-grid">
                     <div class="hero-summary-card reveal is-visible">
@@ -442,7 +446,7 @@
         </section>
 
         <!-- Work Experience Timeline -->
-        <section id="experience" class="section" data-spy>
+        <section id="experience" class="section" data-spy data-title="Experience">
             <div class="container">
                 <div class="section-header reveal">
                     <span class="section-kicker">Career Timeline</span>
@@ -544,7 +548,7 @@
         </section>
 
         <!-- Leadership & Operational Impact -->
-        <section id="leadership" class="section" data-spy data-nav-target="experience">
+        <section id="leadership" class="section" data-spy data-nav-target="experience" data-title="Leadership">
             <div class="container">
                 <div class="section-header reveal">
                     <span class="section-kicker">Team Governance</span>
@@ -593,7 +597,7 @@
         </section>
 
         <!-- Core Technical Skills -->
-        <section id="skills" class="section" data-spy>
+        <section id="skills" class="section" data-spy data-title="Skills">
             <div class="container">
                 <div class="section-header reveal">
                     <span class="section-kicker">Technical Stack</span>
@@ -792,7 +796,7 @@
         </section>
 
         <!-- Certifications & Education -->
-        <section id="credentials" class="section" data-spy>
+        <section id="credentials" class="section" data-spy data-title="Certifications">
             <div class="container">
                 <div class="section-header reveal">
                     <span class="section-kicker">Verified Credentials</span>
@@ -839,7 +843,7 @@
         </section>
 
         <!-- Contact & Collaboration -->
-        <section id="contact" class="section" data-spy>
+        <section id="contact" class="section" data-spy data-title="Contact">
             <div class="container">
                 <div class="glass-panel contact-panel reveal">
                     <span class="section-kicker">Executive Contact</span>

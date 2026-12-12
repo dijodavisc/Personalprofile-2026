@@ -68,7 +68,6 @@
 
         const soundTrigger = document.getElementById('soundMenuBtn');
         const soundMenu = document.getElementById('soundMenu');
-        const soundLabel = document.getElementById('soundLabel');
         const soundOptions = Array.from(document.querySelectorAll('.sound-option[data-preset]'));
 
         const syncSoundUI = () => {
@@ -77,9 +76,6 @@
                 soundTrigger.setAttribute('data-sound', activePreset === 'off' ? 'off' : 'on');
                 soundTrigger.setAttribute('aria-label', `Bubble sound effect: ${presetMeta.name}`);
                 soundTrigger.setAttribute('title', `Bubble sound: ${presetMeta.name}`);
-            }
-            if (soundLabel) {
-                soundLabel.textContent = presetMeta.label;
             }
             soundOptions.forEach((opt) => {
                 const isSelected = opt.getAttribute('data-preset') === activePreset;
@@ -437,13 +433,34 @@
             });
         });
 
-        // 5. Scroll-Spy Highlighting for Top Nav & 6 Left-Side Water Bubbles
+        // 5. Scroll-Spy Highlighting for Top Nav, Mobile Title & 6 Left-Side Dots
         const spySections = Array.from(document.querySelectorAll('[data-spy]'));
         const spyNavLinks = Array.from(document.querySelectorAll('.nav-links a[data-nav]'));
         const bubbles = Array.from(document.querySelectorAll('.water-bubble[data-bubble]'));
+        const mobileTitleEl = document.getElementById('mobileSectionTitle');
 
         let activeSectionId = spySections.length ? spySections[0].id : null;
         let isInitialSync = true;
+        let titleSwapTimer = null;
+
+        const updateMobileTitle = (nextTitle, animate) => {
+            if (!mobileTitleEl || !nextTitle || mobileTitleEl.textContent === nextTitle) return;
+            if (titleSwapTimer) {
+                window.clearTimeout(titleSwapTimer);
+                titleSwapTimer = null;
+            }
+            if (!animate || reducedMotion) {
+                mobileTitleEl.textContent = nextTitle;
+                mobileTitleEl.classList.remove('is-updating');
+                return;
+            }
+            mobileTitleEl.classList.add('is-updating');
+            titleSwapTimer = window.setTimeout(() => {
+                mobileTitleEl.textContent = nextTitle;
+                mobileTitleEl.classList.remove('is-updating');
+                titleSwapTimer = null;
+            }, 130);
+        };
 
         bubbles.forEach((bubble, index) => {
             bubble.addEventListener('click', () => {
@@ -460,10 +477,13 @@
                 if (!sectionEl) return;
                 const sectionId = sectionEl.id;
                 const navTarget = sectionEl.getAttribute('data-nav-target') || sectionId;
+                const sectionTitle = sectionEl.getAttribute('data-title');
 
                 spyNavLinks.forEach((link) => {
                     link.classList.toggle('active', link.getAttribute('data-nav') === navTarget);
                 });
+
+                updateMobileTitle(sectionTitle, !isInitialSync);
 
                 let activeBubbleIndex = -1;
                 bubbles.forEach((bubble, idx) => {
