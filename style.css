@@ -1782,20 +1782,65 @@ img {
     }
 }
 
+@media (max-width: 900px) {
+    .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .hero-summary-card {
+        max-width: 100%;
+    }
+
+    .skills-bento,
+    .credentials-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
 @media (max-width: 768px) {
+    html,
+    body {
+        overflow-x: hidden;
+    }
+
+    /* Hide left-side scroll dots strictly on mobile so cards have full width */
+    .bubble-rail {
+        display: none;
+    }
+
     .container {
-        padding: 0 18px 0 46px;
+        padding: 0 16px;
+        max-width: 100%;
+    }
+
+    .section {
+        padding: 56px 0;
+        scroll-margin-top: 84px;
+    }
+
+    .section-header {
+        margin-bottom: 24px;
     }
 
     .footer-inner {
-        padding-left: 28px;
+        padding: 18px 0 0;
         justify-content: center;
         text-align: center;
     }
 
+    /* Compact Floating macOS Glass Mobile Navigation (>= 44px tap targets) */
+    .nav-wrapper {
+        top: 10px;
+        padding: 0 12px;
+    }
+
     .navbar {
-        grid-template-columns: 1fr auto;
-        padding: 0 12px 0 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 60px;
+        padding: 0 10px;
     }
 
     .nav-spacer {
@@ -1803,17 +1848,35 @@ img {
     }
 
     .nav-actions {
-        grid-column: 2;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 10px;
+    }
+
+    .sound-picker {
+        margin-right: auto;
     }
 
     .sound-trigger {
-        width: 38px;
-        padding: 0;
+        min-width: 44px;
+        height: 44px;
+        padding: 0 12px;
     }
 
-    .sound-label,
-    .sound-chevron {
-        display: none;
+    .sound-menu {
+        left: 0;
+        right: auto;
+        min-width: 220px;
+        max-width: calc(100vw - 32px);
+    }
+
+    .theme-toggle,
+    .hamburger {
+        width: 44px;
+        height: 44px;
+        flex-shrink: 0;
     }
 
     .hamburger {
@@ -1822,17 +1885,17 @@ img {
 
     .nav-links {
         position: fixed;
-        top: 86px;
-        left: 16px;
-        right: 16px;
+        top: 80px;
+        left: 12px;
+        right: 12px;
         flex-direction: column;
         align-items: stretch;
         gap: 4px;
-        padding: 12px;
+        padding: 10px;
         border-radius: 20px;
         background: var(--glass-bg-elevated);
-        backdrop-filter: blur(26px) saturate(185%);
-        -webkit-backdrop-filter: blur(26px) saturate(185%);
+        backdrop-filter: blur(20px) saturate(165%);
+        -webkit-backdrop-filter: blur(20px) saturate(165%);
         border: 1px solid var(--border-glass-strong);
         box-shadow: inset 0 1px 0 var(--specular-top), var(--shadow-glass);
         opacity: 0;
@@ -1849,56 +1912,280 @@ img {
     }
 
     .nav-links a {
-        text-align: center;
-        padding: 11px 14px;
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px 14px;
+        font-size: 0.94rem;
     }
 
-    .bubble-rail {
-        left: 10px;
-        gap: 12px;
-        padding: 0;
+    /* Hero Name Wrap + Single-Column Stack */
+    .hero {
+        padding: 102px 0 52px;
+        scroll-margin-top: 84px;
     }
 
-    .water-bubble {
-        width: 5px;
-        height: 5px;
-    }
-
-    .water-bubble.active {
-        transform: scale(1.85);
+    .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
     }
 
     .hero-title {
         white-space: normal;
+        font-size: clamp(1.7rem, 7.5vw, 2.25rem);
+        line-height: 1.15;
+        word-break: break-word;
+    }
+
+    .hero-summary {
+        font-size: 0.97rem;
+        line-height: 1.66;
+        margin-bottom: 22px;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        margin-bottom: 22px;
+    }
+
+    .hero-actions .btn {
+        width: 100%;
+        min-height: 44px;
+        justify-content: center;
+    }
+
+    /* 2+1 Compact Stats Tiles */
+    .kpi-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        max-width: 100%;
+    }
+
+    .kpi-card {
+        padding: 14px;
+    }
+
+    .kpi-card:nth-child(3) {
+        grid-column: 1 / -1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .kpi-card:nth-child(3) .kpi-label {
+        margin-top: 0;
+    }
+
+    /* Terminal / Slideshow Card (observability-sec.mon) Mobile Fit */
+    .mac-slideshow {
+        max-width: 100%;
+        min-width: 0;
+        overflow: hidden;
+    }
+
+    .mac-titlebar {
+        flex-wrap: wrap;
+        padding: 10px 12px;
+        gap: 8px;
+    }
+
+    .mac-title-group {
+        flex: 1 1 auto;
+        min-width: 0;
+        gap: 6px;
+    }
+
+    .mac-window-title {
+        font-size: 0.7rem;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .live-status {
+        font-size: 0.6rem;
+        padding: 2px 6px;
+    }
+
+    .slide-nav-btn {
+        width: 30px;
+        height: 30px;
+    }
+
+    .slideshow-stage {
+        min-height: 0;
+    }
+
+    .tech-slide {
+        padding: 16px 14px;
+        gap: 12px;
+    }
+
+    .slide-head {
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .slide-title {
+        font-size: 0.98rem;
+    }
+
+    .sim-topology {
+        padding: 10px;
     }
 
     .sim-status-row {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+    }
+
+    .sim-status-row .sim-pill:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .sim-terminal {
+        padding: 12px;
+        font-size: 0.72rem;
+    }
+
+    .term-line {
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .sim-security-overlay {
+        flex-wrap: wrap;
+        gap: 4px 10px;
+        padding: 8px 10px;
+        font-size: 0.68rem;
+    }
+
+    .slide-tags {
+        gap: 5px;
+    }
+
+    .tech-tag {
+        font-size: 0.71rem;
+        padding: 4px 8px;
     }
 
     .slide-footer-tabs {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+        padding: 10px 12px 12px;
     }
 
-    .bubble-label {
-        display: none;
+    .slide-tab {
+        min-height: 38px;
+        padding: 6px 8px;
+        font-size: 0.7rem;
+        white-space: normal;
+        line-height: 1.2;
     }
 
-    .hero {
-        padding-top: 116px;
+    /* Timeline, Skills, Certifications, Contact & Resume Single-Column Stack */
+    .timeline {
+        padding-left: 20px;
+        gap: 16px;
     }
 
-    .kpi-strip,
+    .timeline::before {
+        left: 4px;
+    }
+
+    .timeline-item {
+        padding: 18px 16px;
+    }
+
+    .timeline-item::before {
+        left: -22px;
+        top: 24px;
+        width: 12px;
+        height: 12px;
+    }
+
+    .exp-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
     .skills-bento,
     .credentials-grid,
     .leadership-grid,
     .resume-two-col {
         grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .skill-panel,
+    .credential-card,
+    .leadership-card {
+        padding: 18px 16px;
+    }
+
+    .contact-panel {
+        padding: 28px 16px;
+    }
+
+    .mac-dock {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 10px;
+    }
+
+    .dock-item {
+        width: 100%;
+        min-height: 44px;
+        justify-content: center;
+    }
+
+    /* Resume Mobile Layout */
+    .resume-page {
+        padding: 96px 0 48px;
+    }
+
+    .resume-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .resume-toolbar .btn {
+        width: 100%;
+        min-height: 44px;
+        justify-content: center;
     }
 
     .resume-sheet {
-        padding: 26px 20px;
+        padding: 22px 16px;
+    }
+
+    .resume-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding-bottom: 18px;
+        margin-bottom: 22px;
+    }
+
+    .resume-contact-list {
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .resume-exp-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
     }
 }
 
