@@ -1,124 +1,905 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Dijo Davis Chemmannur — Senior System Engineer. 11+ years across Linux & Windows infrastructure, Microsoft 365, Azure (AZ-104), AWS, RHCE, and enterprise observability.">
     <title>Dijo Davis Chemmannur | Senior System Engineer</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;600&family=Inter:wght@400;600;800&display=swap"
-        rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <!-- FontAwesome for Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 
 <body>
+    <!-- Ambient Obsidian Blueprint Grid & Cyan/Emerald Glow Orbs -->
+    <div class="ambient-mesh" aria-hidden="true">
+        <span class="blueprint-grid"></span>
+        <span class="ambient-orb orb-1"></span>
+        <span class="ambient-orb orb-2"></span>
+        <span class="ambient-orb orb-3"></span>
+    </div>
 
-    <!-- Navigation -->
-    <nav class="navbar">
-        <ul class="nav-links">
-            <li><a href="#hero" class="active">Home</a></li>
-            <li><a href="#skills">Expertise</a></li>
-            <li><a href="resume.html">Resume</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-        <div class="hamburger">
-            <span class="bar"></span>
-            <span class="bar"></span>
-            <span class="bar"></span>
-        </div>
-    </nav>
+    <!-- Floating macOS Translucent Navigation Bar (Aligned without brand dots/text) -->
+    <header class="nav-wrapper">
+        <nav class="navbar" aria-label="Primary navigation">
+            <span class="nav-spacer" aria-hidden="true"></span>
 
-    <!-- Hero Section -->
-    <header id="hero">
-        <div class="hero-overlay"></div>
-        <div class="hero-content fade-in-up">
-            <p class="greeting">Hello, I'm</p>
-            <h1>Dijo Davis Chemmannur</h1>
-            <h2>Senior System Engineer</h2>
-            <p class="hero-tagline">Architecting Robust IT Infrastructure | Windows & Linux Specialist | Cloud
-                Enthusiast</p>
-            <div class="hero-btns">
-                <a href="#contact" class="btn btn-primary">Get in Touch</a>
-                <a href="#skills" class="btn btn-secondary">View Expertise</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#hero" data-nav="hero" class="active">Overview</a></li>
+                <li><a href="#experience" data-nav="experience">Experience</a></li>
+                <li><a href="#skills" data-nav="skills">Skills</a></li>
+                <li><a href="#credentials" data-nav="credentials">Certifications</a></li>
+                <li><a href="resume.html">Resume</a></li>
+                <li><a href="#contact" data-nav="contact">Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <div class="sound-picker">
+                    <button type="button" class="sound-trigger" id="soundMenuBtn" data-sound="on"
+                        aria-haspopup="menu" aria-expanded="false" aria-controls="soundMenu"
+                        aria-label="Bubble sound effect: Aqua Droplet" title="Bubble sound: Aqua Droplet">
+                        <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                        </svg>
+                        <svg class="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                            <line x1="22" y1="9" x2="16" y2="15"></line>
+                            <line x1="16" y1="9" x2="22" y2="15"></line>
+                        </svg>
+                        <span class="sound-label" id="soundLabel">Droplet</span>
+                        <svg class="sound-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+
+                    <div class="sound-menu" id="soundMenu" role="menu" aria-label="Scroll Sound Effects">
+                        <div class="sound-menu-title">macOS Scroll Sound</div>
+                        <button type="button" class="sound-option active" role="menuitemradio" aria-checked="true"
+                            data-preset="droplet">
+                            <span>Aqua Droplet</span>
+                            <span class="sound-option-tag">Bubble</span>
+                        </button>
+                        <button type="button" class="sound-option" role="menuitemradio" aria-checked="false"
+                            data-preset="tink">
+                            <span>macOS Glass Tink</span>
+                            <span class="sound-option-tag">Crystal</span>
+                        </button>
+                        <button type="button" class="sound-option" role="menuitemradio" aria-checked="false"
+                            data-preset="pop">
+                            <span>Trackpad Pop</span>
+                            <span class="sound-option-tag">Tactile</span>
+                        </button>
+                        <button type="button" class="sound-option" role="menuitemradio" aria-checked="false"
+                            data-preset="chime">
+                            <span>Glass Marimba</span>
+                            <span class="sound-option-tag">Ambient</span>
+                        </button>
+                        <button type="button" class="sound-option" role="menuitemradio" aria-checked="false"
+                            data-preset="tick">
+                            <span>Haptic Dial Tick</span>
+                            <span class="sound-option-tag">Minimal</span>
+                        </button>
+                        <button type="button" class="sound-option" role="menuitemradio" aria-checked="false"
+                            data-preset="off">
+                            <span>Mute Sound</span>
+                            <span class="sound-option-tag">Off</span>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false"
+                    aria-label="Switch to light glass theme" title="Switch to light glass theme">
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path
+                            d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41">
+                        </path>
+                    </svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                    </svg>
+                </button>
+
+                <button type="button" class="hamburger" id="hamburgerBtn" aria-label="Toggle navigation menu"
+                    aria-expanded="false" aria-controls="navLinks">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
             </div>
-        </div>
-        <div class="scroll-down">
-            <i class="fas fa-chevron-down"></i>
-        </div>
+        </nav>
     </header>
 
-    <!-- Skills & Expertise Section -->
-    <section id="skills">
-        <div class="container">
-            <h2 class="section-title fade-in-on-scroll">Technical Expertise</h2>
-            <div class="skills-grid">
-                <!-- Windows Admin -->
-                <div class="skill-card fade-in-on-scroll">
-                    <div class="icon-box">
-                        <i class="fab fa-windows"></i>
-                    </div>
-                    <h3>Windows Administration</h3>
-                    <p>Expert in managing Windows Server environments, Active Directory, Group Policies, Hyper-V, and
-                        enterprise-level system maintenance.</p>
-                </div>
+    <!-- Left-Side 6 Water Bubbles Scroll Indicator -->
+    <aside class="bubble-rail" aria-label="Section scroll progress">
+        <button type="button" class="water-bubble active" data-bubble="hero" aria-label="Jump to Overview"
+            aria-current="true">
+            <span class="bubble-label">Overview</span>
+        </button>
+        <button type="button" class="water-bubble" data-bubble="experience" aria-label="Jump to Experience"
+            aria-current="false">
+            <span class="bubble-label">Experience</span>
+        </button>
+        <button type="button" class="water-bubble" data-bubble="leadership" aria-label="Jump to Leadership"
+            aria-current="false">
+            <span class="bubble-label">Leadership</span>
+        </button>
+        <button type="button" class="water-bubble" data-bubble="skills" aria-label="Jump to Core Skills"
+            aria-current="false">
+            <span class="bubble-label">Core Skills</span>
+        </button>
+        <button type="button" class="water-bubble" data-bubble="credentials" aria-label="Jump to Certifications"
+            aria-current="false">
+            <span class="bubble-label">Certifications</span>
+        </button>
+        <button type="button" class="water-bubble" data-bubble="contact" aria-label="Jump to Contact"
+            aria-current="false">
+            <span class="bubble-label">Contact</span>
+        </button>
+    </aside>
 
-                <!-- Linux Admin -->
-                <div class="skill-card fade-in-on-scroll">
-                    <div class="icon-box">
-                        <i class="fab fa-linux"></i>
-                    </div>
-                    <h3>Linux Administration</h3>
-                    <p>Proficient in RHEL, CentOS, Ubuntu. Expertise in Apache, Nginx, VSFTP, NFS, CIFS, LVM, Jenkins,
-                        Containers, Docker, Jboss, Tomcat.</p>
-                </div>
+    <main>
+        <!-- Hero & Profile Summary + Tech Stack Slideshow Window -->
+        <section id="hero" class="hero" data-spy>
+            <div class="container">
+                <div class="hero-grid">
+                    <div class="hero-summary-card reveal is-visible">
+                        <h1 class="hero-title">Dijo Davis Chemmannur</h1>
+                        <p class="hero-role">Senior System Engineer</p>
+                        <p class="hero-summary">
+                            As a Senior System Engineer for last 11 years, my focus is on optimizing system operations
+                            and ensuring server reliability. My expertise in Linux and Windows administration, VM
+                            management and monitoring tools like Zabbix, Nagios, Azure Monitor and AWS Cloud Watch,
+                            also an AZ-104 and RHCE certification allows me to proactively identify and resolve
+                            potential issues. I&rsquo;m committed to maintaining high standards of IT security and
+                            operational efficiency by keeping more than 95% patch compliance and 100% SLA adherence.
+                        </p>
 
-                <!-- Cloud (Azure/AWS) -->
-                <div class="skill-card fade-in-on-scroll">
-                    <div class="icon-box">
-                        <i class="fas fa-cloud"></i>
-                    </div>
-                    <h3>Cloud Technologies</h3>
-                    <p>Beginner level expertise in Azure and AWS cloud technologies, cloud infrastructure management,
-                        and hybrid deployments.</p>
-                </div>
+                        <div class="hero-actions">
+                            <a href="resume.html" class="btn btn-primary">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                                </svg>
+                                View Print-Ready Resume
+                            </a>
+                            <a href="#contact" class="btn btn-glass">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                                </svg>
+                                Get in Touch
+                            </a>
+                        </div>
 
-                <!-- Office 365 -->
-                <div class="skill-card fade-in-on-scroll">
-                    <div class="icon-box">
-                        <i class="fab fa-microsoft"></i>
+                        <div class="kpi-strip">
+                            <div class="glass-panel kpi-card">
+                                <div class="kpi-value">11+ Yrs</div>
+                                <div class="kpi-label">Infrastructure Operations</div>
+                            </div>
+                            <div class="glass-panel kpi-card">
+                                <div class="kpi-value">&gt;95%</div>
+                                <div class="kpi-label">Patch Compliance</div>
+                            </div>
+                            <div class="glass-panel kpi-card">
+                                <div class="kpi-value">100%</div>
+                                <div class="kpi-label">SLA Adherence</div>
+                            </div>
+                        </div>
                     </div>
-                    <h3>Office 365</h3>
-                    <p>Experience in Office 365 administration, user management, and collaboration tools setup.</p>
+
+                    <!-- macOS Tech Stack Slideshow Window -->
+                    <aside class="mac-slideshow reveal is-visible" id="techSlideshow"
+                        aria-label="Interactive Tech Stack Simulations">
+                        <div class="mac-titlebar">
+                            <span class="traffic-lights" aria-hidden="true">
+                                <span class="traffic-dot dot-red"></span>
+                                <span class="traffic-dot dot-yellow"></span>
+                                <span class="traffic-dot dot-green"></span>
+                            </span>
+                            <div class="mac-title-group">
+                                <span class="mac-window-title" id="slideshowTitle">azure-entra.app</span>
+                                <span class="live-status" aria-label="System telemetry live">
+                                    <span class="live-pulse" aria-hidden="true"></span>LIVE
+                                </span>
+                            </div>
+                            <div class="slide-controls">
+                                <button type="button" class="slide-nav-btn" id="slidePrevBtn"
+                                    aria-label="Previous slide" title="Previous slide">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <polyline points="15 18 9 12 15 6"></polyline>
+                                    </svg>
+                                </button>
+                                <button type="button" class="slide-nav-btn" id="slidePauseBtn" aria-pressed="false"
+                                    aria-label="Pause slideshow" title="Pause slideshow">
+                                    <svg class="icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
+                                        <rect x="6" y="4" width="4" height="16"></rect>
+                                        <rect x="14" y="4" width="4" height="16"></rect>
+                                    </svg>
+                                    <svg class="icon-play" style="display:none" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" aria-hidden="true">
+                                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                                    </svg>
+                                </button>
+                                <button type="button" class="slide-nav-btn" id="slideNextBtn" aria-label="Next slide"
+                                    title="Next slide">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <polyline points="9 18 15 12 9 6"></polyline>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="slide-progress-track" aria-hidden="true">
+                            <div class="slide-progress-fill" id="slideProgress"></div>
+                        </div>
+
+                        <div class="slideshow-stage">
+                            <!-- Slide 1: Cloud & Identity -->
+                            <div class="tech-slide active" data-window-title="azure-entra.app" aria-hidden="false">
+                                <div class="slide-head">
+                                    <div>
+                                        <div class="slide-kicker">Simulation 01 // Cloud &amp; Identity</div>
+                                        <h2 class="slide-title">Azure, M365 &amp; Endpoint Autopilot</h2>
+                                    </div>
+                                    <span class="slide-badge">AZ-104</span>
+                                </div>
+
+                                <div class="sim-topology" aria-hidden="true">
+                                    <svg class="topology-svg" viewBox="0 0 360 112" fill="none">
+                                        <line x1="66" y1="56" x2="152" y2="28" class="topo-link" />
+                                        <line x1="66" y1="56" x2="152" y2="84" class="topo-link" />
+                                        <line x1="214" y1="28" x2="294" y2="56" class="topo-link" />
+                                        <line x1="214" y1="84" x2="294" y2="56" class="topo-link" />
+
+                                        <rect x="8" y="34" width="76" height="44" rx="10"
+                                            fill="rgba(34,211,238,0.12)" stroke="rgba(34,211,238,0.52)" />
+                                        <text x="46" y="54" text-anchor="middle" fill="currentColor" font-size="10"
+                                            font-family="monospace" font-weight="700">Entra ID</text>
+                                        <text x="46" y="68" text-anchor="middle" fill="#10b981" font-size="8.5"
+                                            font-family="monospace">RBAC Sync</text>
+
+                                        <rect x="136" y="8" width="88" height="40" rx="10"
+                                            fill="rgba(16,185,129,0.12)" stroke="rgba(16,185,129,0.52)" />
+                                        <text x="180" y="26" text-anchor="middle" fill="currentColor" font-size="10"
+                                            font-family="monospace" font-weight="700">M365 / DNS</text>
+                                        <text x="180" y="39" text-anchor="middle" fill="#22d3ee" font-size="8"
+                                            font-family="monospace">SPF DKIM DMARC</text>
+
+                                        <rect x="136" y="64" width="88" height="40" rx="10"
+                                            fill="rgba(34,211,238,0.12)" stroke="rgba(34,211,238,0.52)" />
+                                        <text x="180" y="82" text-anchor="middle" fill="currentColor" font-size="10"
+                                            font-family="monospace" font-weight="700">Azure VNet</text>
+                                        <text x="180" y="95" text-anchor="middle" fill="#22d3ee" font-size="8"
+                                            font-family="monospace">VMs + NSGs</text>
+
+                                        <rect x="276" y="34" width="76" height="44" rx="10"
+                                            fill="rgba(0,230,118,0.12)" stroke="rgba(16,185,129,0.55)" />
+                                        <text x="314" y="54" text-anchor="middle" fill="currentColor" font-size="10"
+                                            font-family="monospace" font-weight="700">Intune</text>
+                                        <text x="314" y="68" text-anchor="middle" fill="#00e676" font-size="8.5"
+                                            font-family="monospace">Autopilot</text>
+                                    </svg>
+                                </div>
+
+                                <div class="sim-status-row">
+                                    <div class="sim-pill">Mail Auth<strong>SPF/DKIM OK</strong></div>
+                                    <div class="sim-pill">Zero-Touch<strong>Autopilot</strong></div>
+                                    <div class="sim-pill">Migrations<strong>Cross-Tenant</strong></div>
+                                </div>
+
+                                <div class="slide-tags">
+                                    <span class="tech-tag">Microsoft Entra ID</span>
+                                    <span class="tech-tag">M365</span>
+                                    <span class="tech-tag">Intune</span>
+                                    <span class="tech-tag">Azure VMs</span>
+                                </div>
+                            </div>
+
+                            <!-- Slide 2: Linux & Automation -->
+                            <div class="tech-slide" data-window-title="linux-infra.zsh" aria-hidden="true">
+                                <div class="slide-head">
+                                    <div>
+                                        <div class="slide-kicker">Simulation 02 // Linux &amp; Web Stack</div>
+                                        <h2 class="slide-title">RHEL, Ubuntu &amp; Bash Automation</h2>
+                                    </div>
+                                    <span class="slide-badge">RHCE</span>
+                                </div>
+
+                                <div class="sim-terminal" aria-label="Simulated Linux administration console">
+                                    <div class="term-line"><span class="term-prompt">rhce@prod-node</span>:~$
+                                        systemctl is-active nginx tomcat jboss</div>
+                                    <div class="term-line term-ok">active &bull; active &bull; active (200 OK)</div>
+                                    <div class="term-line"><span class="term-prompt">rhce@prod-node</span>:~$
+                                        lvs --noheadings -o lv_name,lv_size vg_infra</div>
+                                    <div class="term-line term-muted">lv_web_data 480.00g | lv_backup 1.20t</div>
+                                    <div class="term-line"><span class="term-prompt">rhce@prod-node</span>:~$
+                                        ./audit-compliance.sh --check-sla</div>
+                                    <div class="term-line term-ok">[PASS] Patch Compliance: 97.4% | SELinux: Enforcing
+                                        <span class="term-cursor" aria-hidden="true"></span>
+                                    </div>
+                                </div>
+
+                                <div class="slide-tags">
+                                    <span class="tech-tag">RHEL &amp; Ubuntu</span>
+                                    <span class="tech-tag">Nginx / Apache</span>
+                                    <span class="tech-tag">Tomcat &amp; JBoss</span>
+                                    <span class="tech-tag">LVM &amp; Cronjobs</span>
+                                </div>
+                            </div>
+
+                            <!-- Slide 3: Virtualization & Compute -->
+                            <div class="tech-slide" data-window-title="cluster-ha.sys" aria-hidden="true">
+                                <div class="slide-head">
+                                    <div>
+                                        <div class="slide-kicker">Simulation 03 // Compute &amp; HA</div>
+                                        <h2 class="slide-title">Multi-Hypervisor &amp; Hybrid Fleet</h2>
+                                    </div>
+                                    <span class="slide-badge">100+ VMs</span>
+                                </div>
+
+                                <div class="sim-cluster">
+                                    <div class="cluster-node">
+                                        <div class="cluster-meta">
+                                            <span>VMware vSphere / ESXi Cluster</span>
+                                            <span>99.98% Uptime</span>
+                                        </div>
+                                        <div class="cluster-bar">
+                                            <div class="cluster-fill" style="width: 92%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="cluster-node">
+                                        <div class="cluster-meta">
+                                            <span>Hyper-V Failover &amp; Live Migration</span>
+                                            <span>Healthy</span>
+                                        </div>
+                                        <div class="cluster-bar">
+                                            <div class="cluster-fill" style="width: 88%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="cluster-node">
+                                        <div class="cluster-meta">
+                                            <span>AWS EC2 &amp; On-Prem OLVM / KVM</span>
+                                            <span>100+ Nodes</span>
+                                        </div>
+                                        <div class="cluster-bar">
+                                            <div class="cluster-fill" style="width: 95%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="slide-tags">
+                                    <span class="tech-tag">VMware ESXi</span>
+                                    <span class="tech-tag">Hyper-V Clustering</span>
+                                    <span class="tech-tag">KVM / OLVM</span>
+                                    <span class="tech-tag">AWS EC2</span>
+                                </div>
+                            </div>
+
+                            <!-- Slide 4: Observability & Security -->
+                            <div class="tech-slide" data-window-title="observability-sec.mon" aria-hidden="true">
+                                <div class="slide-head">
+                                    <div>
+                                        <div class="slide-kicker">Simulation 04 // Observability &amp; SecOps</div>
+                                        <h2 class="slide-title">24/7 Monitoring &amp; VA Remediation</h2>
+                                    </div>
+                                    <span class="slide-badge">100% SLA</span>
+                                </div>
+
+                                <div class="sim-security-banner">
+                                    <img src="assets/hero-bg.png"
+                                        alt="Hardened enterprise datacenter network security backdrop">
+                                    <div class="sim-security-overlay">
+                                        <span>Qualys + CrowdStrike</span>
+                                        <span>&gt;95% Patch Compliance</span>
+                                    </div>
+                                </div>
+
+                                <div class="sim-telemetry-box">
+                                    <svg viewBox="0 0 320 42" width="100%" height="42" aria-hidden="true">
+                                        <polyline class="telemetry-line"
+                                            points="0,28 24,28 36,14 48,32 62,22 86,22 102,10 116,30 132,20 164,20 178,12 192,31 208,21 244,21 258,9 274,28 320,22" />
+                                    </svg>
+                                </div>
+
+                                <div class="slide-tags">
+                                    <span class="tech-tag">Zabbix &amp; Nagios</span>
+                                    <span class="tech-tag">Azure Monitor</span>
+                                    <span class="tech-tag">AWS CloudWatch</span>
+                                    <span class="tech-tag">Dell iDRAC / iLO</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="slide-footer-tabs" role="tablist" aria-label="Tech stack slides">
+                            <button type="button" class="slide-tab active" role="tab" aria-selected="true">Cloud &amp;
+                                M365</button>
+                            <button type="button" class="slide-tab" role="tab" aria-selected="false">Linux &amp;
+                                Web</button>
+                            <button type="button" class="slide-tab" role="tab"
+                                aria-selected="false">Virtualization</button>
+                            <button type="button" class="slide-tab" role="tab" aria-selected="false">Monitoring</button>
+                        </div>
+                    </aside>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Contact Section -->
-    <section id="contact">
-        <div class="container">
-            <h2 class="section-title fade-in-on-scroll">Let's Connect</h2>
-            <p class="contact-text fade-in-on-scroll">I'm always open to discussing new opportunities, infrastructure
-                projects, or tech trends.</p>
+        <!-- Work Experience Timeline -->
+        <section id="experience" class="section" data-spy>
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-kicker">Career Timeline</span>
+                    <h2 class="section-title">Professional Experience</h2>
+                    <p class="section-subtitle">
+                        Over a decade delivering resilient hybrid infrastructure, endpoint automation, vulnerability
+                        remediation, and high-availability datacenter operations.
+                    </p>
+                </div>
 
-            <div class="social-links fade-in-on-scroll">
-                <a href="tel:+919900225788" class="social-btn">
-                    <i class="fas fa-phone"></i> +91-9900225788
-                </a>
-                <a href="https://www.linkedin.com/in/dijodc" target="_blank" class="social-btn linkedin">
-                    <i class="fab fa-linkedin-in"></i> LinkedIn
-                </a>
-                <!-- Instagram omitted per professional request, can be enabled if needed -->
+                <div class="timeline">
+                    <!-- Systecx -->
+                    <article class="glass-panel glass-panel-hover timeline-item reveal">
+                        <div class="exp-top">
+                            <div>
+                                <h3 class="exp-role">Senior System Engineer - IT Infra Support</h3>
+                                <p class="exp-company">Systecx &mdash; Dubai, UAE</p>
+                            </div>
+                            <span class="exp-date">Sep 2025 &ndash; Jul 2026</span>
+                        </div>
+                        <ul class="exp-bullets">
+                            <li>Onboarded enterprise clients to Microsoft 365 (tenant setup, licensing, baseline
+                                security), custom domains, DNS records (MX, TXT, CNAME, SRV, Autodiscover), and
+                                SPF/DKIM/DMARC email authentication.</li>
+                            <li>Configured Microsoft Entra ID (Azure AD) role-based access and provisioned Azure Virtual
+                                Machines, VNets, NSGs, and resource groups.</li>
+                            <li>Administered Windows and Ubuntu Linux VMs hosting client web workloads via CloudPanel
+                                and IIS, monitoring availability with Azure Monitor and Log Analytics.</li>
+                            <li>Managed endpoint enrollment and compliance via Microsoft Intune and Windows Autopilot
+                                for zero-touch provisioning and inventory governance.</li>
+                            <li>Executed cross-tenant, PST import, IMAP, and on-premises email migrations alongside
+                                scheduled OS patching and security maintenance on Azure-hosted VMs.</li>
+                        </ul>
+                    </article>
+
+                    <!-- Wipro -->
+                    <article class="glass-panel glass-panel-hover timeline-item reveal">
+                        <div class="exp-top">
+                            <div>
+                                <h3 class="exp-role">Senior System Engineer - IT Infra Support</h3>
+                                <p class="exp-company">Wipro Ltd &mdash; Bangalore, India</p>
+                            </div>
+                            <span class="exp-date">Aug 2020 &ndash; Jun 2025</span>
+                        </div>
+                        <ul class="exp-bullets">
+                            <li>Administered 100+ virtual servers across AWS EC2 and on-premises OLVM, monitoring server
+                                health via Zabbix, Nagios, and AWS CloudWatch.</li>
+                            <li>Enforced endpoint and server security standards with Qualys and CrowdStrike, and
+                                remediated vulnerabilities flagged in weekly VA assessments.</li>
+                            <li>Automated recurring tasks via Bash scripts and cronjobs, executed Windows &amp; Linux
+                                OS and Java upgrades, and decommissioned idle servers to optimize infrastructure spend.</li>
+                            <li>Handled application user onboarding and collaborated with Incident Management and client
+                                IT teams during P1 incidents to sustain 100% SLA adherence.</li>
+                        </ul>
+                    </article>
+
+                    <!-- Altimetrik -->
+                    <article class="glass-panel glass-panel-hover timeline-item reveal">
+                        <div class="exp-top">
+                            <div>
+                                <h3 class="exp-role">Senior System Administrator - IT Infra Support</h3>
+                                <p class="exp-company">Altimetrik India PVT LTD &mdash; Bangalore, India</p>
+                            </div>
+                            <span class="exp-date">Nov 2015 &ndash; Aug 2020</span>
+                        </div>
+                        <ul class="exp-bullets">
+                            <li>Administered enterprise Active Directory infrastructure including FSMO roles,
+                                multi-site replication, OUs, security groups, and Group Policy Objects (GPOs).</li>
+                            <li>Provisioned and managed VMs on VMware vSphere/ESXi and Hyper-V (checkpoints, templates,
+                                cloning, live migrations, and Hyper-V Failover Clusters).</li>
+                            <li>Managed Windows patching via WSUS and SCCM, hardened RHEL &amp; Ubuntu servers,
+                                administered LVM storage and basic MySQL databases, and supported internal Linux apps.</li>
+                            <li>Oversaw backup retention via Veritas Backup Exec, remote server management via Dell
+                                iDRAC, DR planning/testing, and supervised router/switch/firewall configuration.</li>
+                        </ul>
+                    </article>
+
+                    <!-- Cezen -->
+                    <article class="glass-panel glass-panel-hover timeline-item reveal">
+                        <div class="exp-top">
+                            <div>
+                                <h3 class="exp-role">System Administrator - IT Infra Support</h3>
+                                <p class="exp-company">Cezen Technologies PVT LTD (Client: GTRE, DRDO) &mdash;
+                                    Bangalore, India</p>
+                            </div>
+                            <span class="exp-date">Feb 2015 &ndash; Oct 2015</span>
+                        </div>
+                        <ul class="exp-bullets">
+                            <li>Administered data center Linux servers, shared storage, Samba file shares, LVM storage,
+                                and VMware vSphere virtual infrastructure.</li>
+                            <li>Configured Linux firewall rules, SELinux security policies, and core network services
+                                (DNS, DHCP, HTTP/HTTPS, FTP, NFS, SMB, SMTP, SSH, NTP).</li>
+                            <li>Performed monthly OS patching and supported enterprise UNIX/Linux platforms including
+                                IBM AIX, HP-UX, Sun Solaris, and Red Hat Enterprise Linux.</li>
+                        </ul>
+                    </article>
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <footer>
-        <p>&copy; 2026 Dijo DC.</p>
+        <!-- Leadership & Operational Impact -->
+        <section id="leadership" class="section" data-spy data-nav-target="experience">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-kicker">Team Governance</span>
+                    <h2 class="section-title">Leadership &amp; Operational Impact</h2>
+                    <p class="section-subtitle">
+                        Cross-functional coordination, escalation ownership, and structured incident governance across
+                        enterprise support teams.
+                    </p>
+                </div>
+
+                <div class="leadership-grid">
+                    <div class="glass-panel glass-panel-hover leadership-card reveal">
+                        <div class="icon-badge" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3>Help Desk Shift Lead (8-Member Team)</h3>
+                            <p>Coordinated Incident Management workflows, prioritized high-severity tickets, and
+                                maintained consistent SLA compliance across operations shifts.</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel glass-panel-hover leadership-card reveal">
+                        <div class="icon-badge" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                                <polyline points="2 17 12 22 22 17"></polyline>
+                                <polyline points="2 12 12 17 22 12"></polyline>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3>L1 Technical Support Lead (2 Years)</h3>
+                            <p>Led a team of four L1 Technical Support Engineers, overseeing task allocation, technical
+                                mentorship, escalations, and SLA adherence.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Core Technical Skills -->
+        <section id="skills" class="section" data-spy>
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-kicker">Technical Stack</span>
+                    <h2 class="section-title">Core Skills &amp; Competencies</h2>
+                    <p class="section-subtitle">
+                        Enterprise capabilities spanning identity governance, virtualization, cloud infrastructure,
+                        security compliance, and observability.
+                    </p>
+                </div>
+
+                <div class="skills-bento">
+                    <div class="glass-panel glass-panel-hover skill-panel reveal">
+                        <div class="skill-panel-head">
+                            <span class="icon-badge" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"></path>
+                                </svg>
+                            </span>
+                            <h3>Identity &amp; Collaboration</h3>
+                        </div>
+                        <div class="tag-list">
+                            <span class="tech-tag">Microsoft Entra ID</span>
+                            <span class="tech-tag">Active Directory</span>
+                            <span class="tech-tag">Microsoft 365</span>
+                            <span class="tech-tag">Microsoft Intune</span>
+                            <span class="tech-tag">Windows Autopilot</span>
+                            <span class="tech-tag">GPO &amp; FSMO</span>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel glass-panel-hover skill-panel reveal">
+                        <div class="skill-panel-head">
+                            <span class="icon-badge" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <rect width="18" height="8" x="3" y="3" rx="2"></rect>
+                                    <rect width="18" height="8" x="3" y="13" rx="2"></rect>
+                                </svg>
+                            </span>
+                            <h3>Virtualization &amp; Cloud Infra</h3>
+                        </div>
+                        <div class="tag-list">
+                            <span class="tech-tag">VMware vSphere/ESXi</span>
+                            <span class="tech-tag">Hyper-V Clustering</span>
+                            <span class="tech-tag">KVM / OLVM</span>
+                            <span class="tech-tag">VM Lifecycle &amp; Migration</span>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel glass-panel-hover skill-panel reveal">
+                        <div class="skill-panel-head">
+                            <span class="icon-badge" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
+                                </svg>
+                            </span>
+                            <h3>Cloud Platforms</h3>
+                        </div>
+                        <div class="tag-list">
+                            <span class="tech-tag">Microsoft Azure</span>
+                            <span class="tech-tag">Azure VMs &amp; VNets</span>
+                            <span class="tech-tag">Amazon Web Services</span>
+                            <span class="tech-tag">AWS EC2</span>
+                            <span class="tech-tag">Azure DevOps (Basic)</span>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel glass-panel-hover skill-panel reveal">
+                        <div class="skill-panel-head">
+                            <span class="icon-badge" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <line x1="2" y1="12" x2="22" y2="12"></line>
+                                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                                </svg>
+                            </span>
+                            <h3>Web &amp; Application Servers</h3>
+                        </div>
+                        <div class="tag-list">
+                            <span class="tech-tag">Nginx</span>
+                            <span class="tech-tag">Apache HTTP</span>
+                            <span class="tech-tag">Tomcat</span>
+                            <span class="tech-tag">JBoss</span>
+                            <span class="tech-tag">CloudPanel</span>
+                            <span class="tech-tag">IIS</span>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel glass-panel-hover skill-panel reveal">
+                        <div class="skill-panel-head">
+                            <span class="icon-badge" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                                </svg>
+                            </span>
+                            <h3>Monitoring &amp; Performance</h3>
+                        </div>
+                        <div class="tag-list">
+                            <span class="tech-tag">Zabbix</span>
+                            <span class="tech-tag">Nagios</span>
+                            <span class="tech-tag">Azure Monitor</span>
+                            <span class="tech-tag">AWS CloudWatch</span>
+                            <span class="tech-tag">Dell iDRAC</span>
+                            <span class="tech-tag">HPE iLO</span>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel glass-panel-hover skill-panel reveal">
+                        <div class="skill-panel-head">
+                            <span class="icon-badge" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                                    <path d="M3 5v14a9 3 0 0 0 18 0V5"></path>
+                                    <path d="M3 12a9 3 0 0 0 18 0"></path>
+                                </svg>
+                            </span>
+                            <h3>Storage, Backup &amp; DB</h3>
+                        </div>
+                        <div class="tag-list">
+                            <span class="tech-tag">LVM</span>
+                            <span class="tech-tag">Veritas Backup Exec</span>
+                            <span class="tech-tag">QNAP Storage</span>
+                            <span class="tech-tag">Acronis Mail Backup</span>
+                            <span class="tech-tag">MySQL (Basic)</span>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel glass-panel-hover skill-panel reveal">
+                        <div class="skill-panel-head">
+                            <span class="icon-badge" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                </svg>
+                            </span>
+                            <h3>Network &amp; Security</h3>
+                        </div>
+                        <div class="tag-list">
+                            <span class="tech-tag">DNS &amp; DHCP</span>
+                            <span class="tech-tag">SPF / DKIM / DMARC</span>
+                            <span class="tech-tag">Firewall &amp; IPTables</span>
+                            <span class="tech-tag">SELinux</span>
+                            <span class="tech-tag">Qualys &amp; CrowdStrike</span>
+                            <span class="tech-tag">VA Remediation</span>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel glass-panel-hover skill-panel reveal">
+                        <div class="skill-panel-head">
+                            <span class="icon-badge" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="4 17 10 11 4 5"></polyline>
+                                    <line x1="12" y1="19" x2="20" y2="19"></line>
+                                </svg>
+                            </span>
+                            <h3>Infrastructure Operations</h3>
+                        </div>
+                        <div class="tag-list">
+                            <span class="tech-tag">RHEL / Ubuntu Migration</span>
+                            <span class="tech-tag">WSUS &amp; SCCM</span>
+                            <span class="tech-tag">Bash &amp; Cronjobs</span>
+                            <span class="tech-tag">Incident &amp; Problem Mgmt</span>
+                            <span class="tech-tag">DR Testing</span>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel glass-panel-hover skill-panel reveal">
+                        <div class="skill-panel-head">
+                            <span class="icon-badge" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M4 11a9 9 0 0 1 9 9"></path>
+                                    <path d="M4 4a16 16 0 0 1 16 16"></path>
+                                    <circle cx="5" cy="19" r="1"></circle>
+                                </svg>
+                            </span>
+                            <h3>Protocols &amp; UNIX Platforms</h3>
+                        </div>
+                        <div class="tag-list">
+                            <span class="tech-tag">SSH &bull; FTP &bull; NTP</span>
+                            <span class="tech-tag">NFS &bull; SMB / Samba</span>
+                            <span class="tech-tag">IBM AIX</span>
+                            <span class="tech-tag">HP-UX</span>
+                            <span class="tech-tag">Sun Solaris</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certifications & Education -->
+        <section id="credentials" class="section" data-spy>
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-kicker">Verified Credentials</span>
+                    <h2 class="section-title">Certifications &amp; Education</h2>
+                </div>
+
+                <div class="credentials-grid">
+                    <article class="glass-panel glass-panel-hover credential-card reveal">
+                        <div>
+                            <div class="credential-type">Certification</div>
+                            <h3>Red Hat Certified Engineer (RHCE)</h3>
+                            <p class="credential-org">Red Hat Enterprise Linux Administration &amp; Automation</p>
+                        </div>
+                        <div class="credential-meta">
+                            <span>ID: 140-112-087</span>
+                            <a href="https://rhtapps.redhat.com/verify" target="_blank" rel="noopener noreferrer"
+                                class="verify-link">Verify &rarr;</a>
+                        </div>
+                    </article>
+
+                    <article class="glass-panel glass-panel-hover credential-card reveal">
+                        <div>
+                            <div class="credential-type">Certification</div>
+                            <h3>Microsoft Certified: Azure Administrator Associate (AZ-104)</h3>
+                            <p class="credential-org">Microsoft Azure Infrastructure, Identity &amp; Governance</p>
+                        </div>
+                        <div class="credential-meta">
+                            <span>ID: 672D50D18E2C4C3C</span>
+                        </div>
+                    </article>
+
+                    <article class="glass-panel glass-panel-hover credential-card reveal">
+                        <div>
+                            <div class="credential-type">Education</div>
+                            <h3>Bachelors in Computer Application (BCA)</h3>
+                            <p class="credential-org">Bangalore University, India</p>
+                        </div>
+                        <div class="credential-meta">
+                            <span>Computer Applications</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact & Collaboration -->
+        <section id="contact" class="section" data-spy>
+            <div class="container">
+                <div class="glass-panel contact-panel reveal">
+                    <span class="section-kicker">Executive Contact</span>
+                    <h2 class="section-title">Contact &amp; Collaboration</h2>
+                    <p>
+                        Available for Senior System Engineer, Cloud Infrastructure, and IT Operations leadership
+                        engagements in Dubai, UAE or global remote environments.
+                    </p>
+
+                    <div class="mac-dock" role="navigation" aria-label="Professional contact links">
+                        <a href="mailto:dijo.c.d@gmail.com" class="dock-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                            </svg>
+                            <span>dijo.c.d@gmail.com</span>
+                        </a>
+
+                        <a href="https://www.linkedin.com/in/dijodc" target="_blank" rel="noopener noreferrer"
+                            class="dock-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                                <rect width="4" height="12" x="2" y="9"></rect>
+                                <circle cx="4" cy="4" r="2"></circle>
+                            </svg>
+                            <span>LinkedIn</span>
+                        </a>
+
+                        <a href="https://github.com/dijodavisc" target="_blank" rel="noopener noreferrer"
+                            class="dock-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+                                <path d="M9 18c-4.51 2-5-2-7-2"></path>
+                            </svg>
+                            <span>GitHub</span>
+                        </a>
+
+                        <a href="resume.html" class="dock-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                                <rect width="12" height="8" x="6" y="14"></rect>
+                            </svg>
+                            <span>Print / PDF Resume</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <span>&copy; 2026 Dijo Davis Chemmannur. All rights reserved.</span>
+            <span>Dubai, UAE &bull; Senior System Engineer</span>
+        </div>
     </footer>
 
     <script src="script.js"></script>
